@@ -149,6 +149,17 @@
 
 
 
+    // Total time of automatic slideshow (8s) + 3s pause = 11s
+    var totalDuration = 8000 + 3000;
+    setTimeout(function() {
+      // Reset slides to their initial state
+      $jq("#bethNav img").css({ display: "none" });
+      $jq("#bethSlide2, #bethSlide3, #bethSlide4").fadeOut();
+      $jq("#bethSlide1").fadeIn();
+      // Trigger the automatic sequence again by queuing it on the nav element
+      $jq("#bethNav").dequeue();
+    }, totalDuration);
+
 </script>
 
 <style type="text/css">
